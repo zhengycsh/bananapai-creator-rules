@@ -1,0 +1,19 @@
+{
+  "name": "ai-creator-5-rules",
+  "display_name": "AI 博主 5 条写作铁律（bananapai-creator-rules）",
+  "version": "1.0.0",
+  "description": "面向 AI 与科技创作者的单文件即插即用写作规则 Skill：10 组原创 ❌ 反例 / ✅ 正例（大众 1 秒听懂、先给真证据、零 AI 腔、坦诚局限、一稿多吃）+ 零依赖文案体检脚本，可直接丢进 CLAUDE.md / AGENTS.md / Cursor。MIT 协议。",
+  "license": "MIT",
+  "author": "zhengycsh",
+  "homepage": "https://github.com/zhengycsh/bananapai-creator-rules",
+  "triggers": ["AI博主写作规则", "去AI味规则", "内容铁律", "AGENTS.md规则", "写作规范", "ai-creator-5-rules"],
+  "tags": ["写作规范", "去AI味", "自媒体", "单文件规则", "CLAUDE.md", "AGENTS.md"],
+  "permissions": {
+    "filesystem": "workspace_only",
+    "network": "none",
+    "shell": "python_local_script"
+  },
+  "dependencies": {
+    "python": ">=3.9"
+  }
+}
