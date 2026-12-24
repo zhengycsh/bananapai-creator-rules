@@ -1,23 +1,44 @@
-# bananapai-creator-rules
+<p align="center">
+  <img src="./docs/readme-cover.svg" alt="AI Creator 5 Rules" width="100%">
+</p>
 
-> **5 Writing Guardrails for AI & Tech Creators — 10 Original Do / Don't Pairs · Single Drop-in File · Zero-Dependency Linter · MIT**
+<p align="center">
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-DC2626?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
+  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
+</p>
 
-Drop [`RULES.md`](RULES.md) into `CLAUDE.md`, `AGENTS.md`, Cursor (`.cursor/rules/creator-rules.mdc`), or `~/.agents/skills/` to eliminate AI-slop connectors, unreadable engineering jargon, fabricated metrics, walls of text, and clickbait hype.
+<p align="center">
+  <a href="./README.md">中文</a> · <strong>English</strong>
+</p>
 
-## Quickstart
+> A compact ruleset and zero-dependency linter for Chinese/bilingual AI & tech creators: 5 principles, 10 original before/after pairs, 3 full-paragraph rewrites, a shared banword dictionary (`references/shared_banwords.json`), and a paste-ready lite edition (`dist/creator-rules-lite.md`).
+
+![Before vs After rewrite preview](./docs/before_after_preview.png)
+
+## What it fixes
+
+1. **Plain speech first**: concrete actions and sensory analogies before jargon; translate English UI terms inline.
+2. **Evidence before claims**: never invent stats, timelines, or quotes; preserve hedging.
+3. **Zero plastic transitions**: strips Chinese/English AI-slop, report jargon, hollow adjectives, symmetric templates, and excessive em-dashes.
+4. **Mobile rhythm**: short 2–4 line paragraphs, varied sentence lengths, no hype title bait.
+5. **Honest caveats**: state real limitations and stop when the point lands.
+
+## Install
 
 ```bash
-cat RULES.md >> CLAUDE.md
-python scripts/lint_creator_copy.py draft.md
+npx skills add zhengycsh/bananapai-creator-rules
 ```
 
-## Part of the `bananapai-` Open-Source Creator Suite
+Or copy [`dist/creator-rules-lite.md`](./dist/creator-rules-lite.md) into any web chat, [`snippets/AGENTS.md`](./snippets/AGENTS.md) into your repo, or [`snippets/.windsurfrules`](./snippets/.windsurfrules) into Windsurf/Cursor.
 
-- Topic discovery & 3h active patrol → [`bananapai-radar`](https://github.com/zhengycsh/bananapai-radar)
-- Writing guardrails (this repo) → `bananapai-creator-rules`
-- WeChat longform review engine → [`bananapai-gzh-writer`](https://github.com/zhengycsh/bananapai-gzh-writer)
-- Xiaohongshu 3:4 pure-white cards → [`bananapai-xhs-cards`](https://github.com/zhengycsh/bananapai-xhs-cards)
-- 9:16 2K vertical video blueprint & transient SFX → [`bananapai-video-factory`](https://github.com/zhengycsh/bananapai-video-factory)
-- Creator ops, persona, funnel review & distribution → [`bananapai-creator-ops`](https://github.com/zhengycsh/bananapai-creator-ops)
+## Lint CLI
 
-Inspired structurally (zero source copied) by [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills), [`op7418/Humanizer-zh`](https://github.com/op7418/Humanizer-zh), and [`obra/superpowers`](https://github.com/obra/superpowers). MIT License.
+```bash
+python scripts/lint_creator_copy.py draft.md --mode gzh   # gzh | xhs | video | doc
+python -m unittest discover -s tests -v
+```
+
+## Boundaries & License
+
+This is an editing guide and deterministic regex linter, not an AI-detector bypass tool. Not intended for legal contracts, formal memos, code, or literal translation. MIT License · Copyright (c) 2026 zhengycsh. See [ATTRIBUTION.md](./ATTRIBUTION.md).

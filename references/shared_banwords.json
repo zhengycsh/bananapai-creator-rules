@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "description": "Single source of truth for Chinese/English AI-slop, SOP jargon, hype words, hollow adjectives, symmetric patterns, and title bans shared across bananapai-creator-rules, bananapai-gzh-writer, and bananapai-xhs-cards.",
+  "hard_ai_connectors": [
+    "值得注意的是", "综上所述", "不仅如此", "总而言之", "此外", "换言之",
+    "本质上", "毫无疑问", "显而易见", "不难发现", "干货满满", "建议收藏"
+  ],
+  "ai_words_en": [
+    "delve", "tapestry", "game-changer", "game changer", "seamless",
+    "in today's fast-paced world", "it is worth noting", "leverage", "unlock your potential"
+  ],
+  "sop_report_words": [
+    "第一步", "第二步", "第三步", "第一个坑", "第二个坑", "核心方法论", "真实家底", "复盘总结",
+    "赋能", "闭环", "抓手", "颗粒度", "心智", "链路", "对齐", "拉通", "系统化沉淀", "维度",
+    "众所周知", "不得不说", "兄弟们", "家人们", "今天给大家带来一款", "今天给大家分享",
+    "如图所示", "下面这张图", "上图可以看到", "随着人工智能", "随着AI的发展", "随着 AI 技术的飞速发展"
+  ],
+  "hollow_adjectives": [
+    "震撼人心", "颠覆性", "划时代", "革命性", "前所未有", "令人惊叹", "完美解决", "完美闭环", "颠覆认知", "史无前例"
+  ],
+  "hype_and_title_bans": [
+    "封神", "炸翻全网", "看呆", "连夜抄", "骂醒",
+    "浅析", "深度解析", "一文读懂", "全面超越", "闭眼冲", "100%有效", "稳赚不赔"
+  ],
+  "title_jargon_bans": [
+    "PR", "AGENTS.md", "/no-prose", "Harness", "Multi-Agent Routing", "JSON Schema", "Latency", "SOTA"
+  ],
+  "banned_endings": [
+    "未来可期", "AI 时代已经到来", "AI时代已经到来", "让我们拭目以待", "求点赞求关注求转发"
+  ],
+  "symmetric_regexes": [
+    { "pattern": "不仅[^。！？\\n]{1,24}而且", "label": "不仅……而且……" },
+    { "pattern": "与其说[^。！？\\n]{1,24}不如说", "label": "与其说……不如说……" },
+    { "pattern": "一方面[^。！？\\n]{1,24}另一方面", "label": "一方面……另一方面……" },
+    { "pattern": "既[^。！？\\n]{1,18}又", "label": "既……又……" }
+  ]
+}

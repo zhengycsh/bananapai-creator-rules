@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 创作者 5 条写作规则"
+  short_description: "治 AI 稿件的塑料腔、黑话堆砌与编造数字，含整段对照和共享禁词自检。"
+  default_prompt: "按 5 条写作规则帮我审改这篇稿子：去掉塑料连接词与黑话，保留事实确定程度，没有依据的地方标出来。"

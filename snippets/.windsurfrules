@@ -1,0 +1,6 @@
+# AI Creator Writing Rules (paste into .windsurfrules / Cline / Cursor)
+- Plain speech first: lead with concrete facts, actions, and sensory experience before naming any technical term. Translate English UI buttons and errors inline for Chinese readers.
+- Evidence before words: never invent metrics, timelines, screenshots, or quotes. Preserve hedging (可能 / 据称 / 超过 / 计划).
+- Cut AI slop and report jargon: strip 值得注意的是, 综上所述, 不仅如此, 此外, 换言之, 本质上, 赋能, 闭环, 抓手, 维度, 第一步, 核心方法论, 如图所示, symmetric patterns (不仅…而且…, 与其说…不如说…), and excessive em-dashes.
+- Mobile rhythm: short 2–4 line paragraphs, varied sentence lengths, no hype title words (封神, 炸翻全网, 一文读懂, 深度解析, 全面超越).
+- Honest boundaries: state limitations and trade-offs clearly; stop when the point is made (no 未来可期 or hard-sell CTAs).
