@@ -1,0 +1,23 @@
+{
+  "policy": "MIT/Apache-2.0 source-level integration; original LICENSE texts preserved verbatim",
+  "sources": [
+    {
+      "slug": "Humanizer-zh",
+      "repo": "https://github.com/op7418/Humanizer-zh",
+      "spdx": "MIT",
+      "commit_sha": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "license_file": "upstream/humanizer-zh/LICENSE",
+      "imported_scope": "SKILL.md + tests/fixtures/*",
+      "modifications": "Loaded by scripts/run_upstream_fixtures.py for bilingual regression verification."
+    },
+    {
+      "slug": "humanizer",
+      "repo": "https://github.com/blader/humanizer",
+      "spdx": "MIT",
+      "commit_sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "license_file": "upstream/humanizer/LICENSE",
+      "imported_scope": "SKILL.md + scripts/*",
+      "modifications": "Upstream English AI-tell rule baseline preserved verbatim under MIT."
+    }
+  ]
+}

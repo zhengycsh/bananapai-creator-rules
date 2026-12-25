@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.5.0-DC2626?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v3.0.0-DC2626?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-374151?style=flat-square">
@@ -75,6 +75,11 @@ npx skills add zhengycsh/bananapai-creator-rules
 python scripts/lint_creator_copy.py examples/before_after_gzh.md --mode gzh --fix-hints
 python scripts/lint_creator_copy.py draft.md --mode video --json
 ```
+
+## 已合法整合的上游源码（MIT）
+
+- [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)（`MIT` · `f4518a8eab`）：完整保留在 `upstream/humanizer-zh/`（含 `SKILL.md`、`fixtures/cases.json`、`LICENSE`），可直接跑 `python scripts/run_upstream_fixtures.py` 用 18 条真实语料核验检查器。
+- [blader/humanizer](https://github.com/blader/humanizer)（`MIT` · `772ddef05e`）：完整保留在 `upstream/humanizer/`（含 `SKILL.md`、`scripts/`、`LICENSE`）。
 
 ## 常见问题与边界
 
