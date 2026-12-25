@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-DC2626?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.5.0-DC2626?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-374151?style=flat-square">
@@ -22,6 +22,8 @@
 它没有花哨的框架，就是 5 条写明了的短规则、10 组正反配对、3 份整段改写前后对照，外加一份共享禁词表和一个零依赖检查脚本。
 
 ![整段改写前后实拍对比：左为典型模板腔废稿，右为保留事实与边界后的活人口语稿](./docs/before_after_preview.png)
+
+![红笔实时划删塑料连接词演示](./docs/workflow_rules.gif)
 
 ## 五条规则一览
 
@@ -69,8 +71,8 @@ npx skills add zhengycsh/bananapai-creator-rules
 手动运行零依赖检查脚本：
 
 ```bash
-# 按场景档位自检（gzh / xhs / video / doc）
-python scripts/lint_creator_copy.py examples/before_after_gzh.md --mode gzh
+# 按场景档位自检（加 --fix-hints 开启逐行改写建议）
+python scripts/lint_creator_copy.py examples/before_after_gzh.md --mode gzh --fix-hints
 python scripts/lint_creator_copy.py draft.md --mode video --json
 ```
 

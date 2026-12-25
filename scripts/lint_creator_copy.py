@@ -25,7 +25,31 @@ def _variance(vals: List[int]) -> float:
     return sum((x - m) ** 2 for x in vals) / len(vals)
 
 
-def lint_text(text: str, mode: str = "gzh") -> Tuple[List[str], List[str], dict]:
+REWRITE_HINTS = {
+    "值得注意的是": "直接删掉，或改用「结果呢」「不过呢」「说白了」",
+    "综上所述": "删掉总结套话，直接给一句带态度的结论",
+    "不仅如此": "拆成两句，用具体发生的新动作往下接",
+    "总而言之": "删掉，直接说最值钱的那一句",
+    "此外": "直接另起一句，不硬塞过渡词",
+    "换言之": "换成「说人话就是」或直接重述大白话",
+    "赋能": "改成具体省了几分钟、少点了几次鼠标",
+    "闭环": "改成「从查资料到交稿全跑通」",
+    "抓手": "改成具体动作或工具名",
+    "维度": "删掉，直接列具体对比项",
+    "颠覆性": "删词，摆出前后数字或画面反差",
+    "划时代": "删词，写明和上一代差在哪一件事上",
+    "震撼人心": "换成肉眼可见的细节或第一反应",
+    "完美解决": "写清楚它解决了哪八成，还剩哪两成得人工扫一眼",
+    "未来可期": "删掉，坦白一个短板后干脆收尾",
+    "让我们拭目以待": "换成一句人人都能回答的具体评论区问题",
+    "随着人工智能技术的飞速发展": "整句删掉，第 1 句直接进时间和动作现场",
+    "今天给大家带来一款": "删掉寒暄，直接甩翻车结果或反差数字",
+    "封神": "换成可核验数字，不喊廉价口号",
+    "连夜抄": "改成真实耗时和省下来的步骤",
+}
+
+
+def lint_text(text: str, mode: str = "gzh", fix_hints: bool = False) -> Tuple[List[str], List[str], dict]:
     bw = load_banwords()
     errors: List[str] = []
     warnings: List[str] = []
@@ -48,13 +72,16 @@ def lint_text(text: str, mode: str = "gzh") -> Tuple[List[str], List[str], dict]
         plain_line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line) if mode == "doc" else line
         for w in ai_zh:
             if w in check_line:
-                errors.append(f"L{i}: [AI腔/汇报腔] 命中禁用词「{w}」")
+                hint = f" -> 改法：{REWRITE_HINTS[w]}" if (fix_hints and w in REWRITE_HINTS) else ""
+                errors.append(f"L{i}: [AI腔/汇报腔] 命中禁用词「{w}」{hint}")
         for w in hollow:
             if w in check_line:
-                errors.append(f"L{i}: [虚浮形容词] 命中空洞词「{w}」")
+                hint = f" -> 改法：{REWRITE_HINTS[w]}" if (fix_hints and w in REWRITE_HINTS) else ""
+                errors.append(f"L{i}: [虚浮形容词] 命中空洞词「{w}」{hint}")
         for w in hype:
             if w in check_line:
-                errors.append(f"L{i}: [营销腔/空收尾] 命中禁用词「{w}」")
+                hint = f" -> 改法：{REWRITE_HINTS[w]}" if (fix_hints and w in REWRITE_HINTS) else ""
+                errors.append(f"L{i}: [营销腔/空收尾] 命中禁用词「{w}」{hint}")
         low = check_line.lower()
         for w in ai_en:
             if w in low:
@@ -100,10 +127,11 @@ def main() -> int:
     ap.add_argument("input", help="Markdown / TXT 文稿路径")
     ap.add_argument("--mode", choices=["gzh", "xhs", "video", "doc"], default="gzh", help="场景松紧档位")
     ap.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    ap.add_argument("--fix-hints", action="store_true", help="在每条命中项后附带具体改写建议（coach 模式）")
     args = ap.parse_args()
 
     text = Path(args.input).read_text(encoding="utf-8-sig")
-    errors, warnings, stats = lint_text(text, mode=args.mode)
+    errors, warnings, stats = lint_text(text, mode=args.mode, fix_hints=args.fix_hints)
     if args.json:
         print(json.dumps({"passed": not errors, "stats": stats, "errors": errors, "warnings": warnings}, ensure_ascii=False, indent=2))
     else:
