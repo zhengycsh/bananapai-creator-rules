@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/readme-cover.svg" alt="AI 创作者 5 条写作规则" width="100%">
+  <img src="./docs/readme-cover.png" alt="AI 创作者 5 条写作规则" width="100%">
 </p>
 
 <p align="center">

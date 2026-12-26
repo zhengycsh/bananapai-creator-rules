@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/readme-cover.svg" alt="AI Creator 5 Rules" width="100%">
+  <img src="./docs/readme-cover.png" alt="AI Creator 5 Rules" width="100%">
 </p>
 
 <p align="center">
