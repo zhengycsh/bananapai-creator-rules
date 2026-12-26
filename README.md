@@ -78,8 +78,8 @@ python scripts/lint_creator_copy.py draft.md --mode video --json
 
 ## 已合法整合的上游源码（MIT）
 
-- [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)（`MIT` · `f4518a8eab`）：完整保留在 `upstream/humanizer-zh/`（含 `SKILL.md`、`fixtures/cases.json`、`LICENSE`），可直接跑 `python scripts/run_upstream_fixtures.py` 用 18 条真实语料核验检查器。
-- [blader/humanizer](https://github.com/blader/humanizer)（`MIT` · `772ddef05e`）：完整保留在 `upstream/humanizer/`（含 `SKILL.md`、`scripts/`、`LICENSE`）。
+- [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)（`MIT` · `f4518a8eab`）：完整保留在 `upstream/humanizer-zh/`（含 `UPSTREAM_SKILL.ref.md`、`fixtures/cases.json`、`LICENSE`），可直接跑 `python scripts/run_upstream_fixtures.py` 用 18 条真实语料核验检查器。
+- [blader/humanizer](https://github.com/blader/humanizer)（`MIT` · `772ddef05e`）：完整保留在 `upstream/humanizer/`（含 `UPSTREAM_SKILL.ref.md`、`scripts/`、`LICENSE`）。
 
 ## 常见问题与边界
 
